@@ -1,0 +1,9 @@
+- op: replace
+  path: /metadata/name
+  value: postgres-rhbk
+- op: replace
+  path: /spec/replicas
+  value: 1
+- op: replace
+  path: /metadata/namespace
+  value: keycloak

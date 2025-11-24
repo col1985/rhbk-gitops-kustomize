@@ -1,0 +1,41 @@
+---
+apiVersion: k8s.keycloak.org/v2alpha1
+kind: Keycloak
+metadata:
+  name: keycloak
+  namespace: target-namespace
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  labels:
+    app: rhbk
+    env: target-env
+spec:
+  http:
+    httpEnabled: true
+    # tlsSecret: keycloak-tls-secret
+  hostname:
+    hostname: https://keycloak.apps.example.com
+    strict: false
+    admin: https://keycloak.apps.example.com
+    backchannelDynamic: false
+  additionalOptions:
+    # Set the log output to JSON or default (plain) unstructured logging
+    - name: log-console-output
+      value: default
+    # Enable health checks
+    - name: health-enabled
+      value: 'true'
+    # Expose metrics
+    - name: metrics-enabled
+      value: 'true'
+  # features:
+  #   enabled: []
+  #   disabled: []
+  # transaction:
+  #   xaEnabled: false
+  # proxy:
+  #   headers: xforwarded
+  instances: 1
+  ingress:
+    # enabled: true
+    className: openshift-default
